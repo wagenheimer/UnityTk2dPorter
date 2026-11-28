@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.12] - 2026-11-28
+
+### Changed
+- chore: re-slot menu under Tools/Wagenheimer
+
 ## [Unreleased]
 
 ### Changed
