@@ -66,7 +66,7 @@ public static class Tk2dReferenceRemapper
 
     // ------------------------------------------------------------------ snapshot
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/References/Snapshot tk2d References (Selection or Open Scene)", false, 300)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/References/Snapshot tk2d References (Selection or Open Scene)", false, 229)]
     private static void SnapshotMenuItem()
     {
         Snapshot();
@@ -164,7 +164,7 @@ public static class Tk2dReferenceRemapper
 
     // --------------------------------------------------------------------- remap
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/References/Remap from Latest Snapshot (Open Scene)", false, 301)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/References/Remap from Latest Snapshot (Open Scene)", false, 230)]
     private static void RemapLatestMenuItem()
     {
         Remap();
@@ -183,7 +183,7 @@ public static class Tk2dReferenceRemapper
             .FirstOrDefault();
     }
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/References/Remap from Snapshot File…", false, 302)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/References/Remap from Snapshot File…", false, 231)]
     private static void RemapFileMenuItem()
     {
         string file = EditorUtility.OpenFilePanel("Select a tk2d reference snapshot", LogFolder, "json");

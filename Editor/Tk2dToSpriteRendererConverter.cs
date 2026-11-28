@@ -11,7 +11,7 @@ using System.Collections.Generic;
 /// </summary>
 public static class Tk2dSpriteRendererConverter
 {
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Force Convert to Sprite Renderer (Selection)", false, 102)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Force Convert to Sprite Renderer (Selection)", false, 31)]
     private static void ConvertFromMenuItem()
     {
         var selected = Selection.gameObjects;

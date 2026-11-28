@@ -13,7 +13,7 @@ using System.Collections.Generic;
 /// </summary>
 public static class Tk2dConversionRouter
 {
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Auto-detect Conversion (Selection)", false, 100)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Auto-detect Conversion (Selection)", false, 29)]
     private static void ConvertAutoDetect()
     {
         var selected = Selection.gameObjects;

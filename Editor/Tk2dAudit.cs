@@ -45,7 +45,7 @@ public static class Tk2dAudit
         "Assets/TK2DROOT/",
     };
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Audit Project (Report)", false, 400)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Audit Project (Report)", false, 329)]
     private static void AuditMenu()
     {
         Audit();

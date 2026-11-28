@@ -28,7 +28,7 @@ public static class Tk2dImageConverter
     // roots must not create several overlapping overlay canvases.
     private static Canvas _batchCanvas;
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Force Convert to uGUI Image (Selection)", false, 101)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Force Convert to uGUI Image (Selection)", false, 30)]
     private static void ConvertFromMenuItem()
     {
         var selected = Selection.gameObjects;

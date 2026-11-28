@@ -168,7 +168,7 @@ public class TextMeshProToUGUIConverter : TMP_EditorPanel
         }
     }
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Convert TMP \u2192 TMP_UGUI (Selection)", false, 100)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Convert TMP \u2192 TMP_UGUI (Selection)", false, 29)]
     private static void ConvertFromMenuItem()
     {
         var tmps = Selection.GetFiltered<TextMeshPro>(SelectionMode.Unfiltered);

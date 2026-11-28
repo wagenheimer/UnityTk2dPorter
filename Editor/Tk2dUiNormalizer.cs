@@ -15,7 +15,7 @@ using UnityEditor;
 /// </summary>
 public static class Tk2dUiNormalizer
 {
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Re-normalize converted UI (Selection)", false, 150)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Re-normalize converted UI (Selection)", false, 79)]
     private static void NormalizeSelection()
     {
         var roots = Selection.gameObjects;
@@ -65,7 +65,7 @@ public static class Tk2dUiNormalizer
     /// selection. tk2d rendered unlit; URP's Sprite-Lit default washes converted
     /// sprites out when the scene has no 2D light.
     /// </summary>
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Re-apply unlit sprite material (Selection)", false, 151)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Re-apply unlit sprite material (Selection)", false, 80)]
     private static void ReapplyUnlitSpriteMaterial()
     {
         var roots = Selection.gameObjects;

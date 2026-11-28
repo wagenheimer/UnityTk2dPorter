@@ -11,7 +11,7 @@ using System.Collections.Generic;
 /// </summary>
 public static class SpriteRendererToImageConverter
 {
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Convert SpriteRenderer \u2192 Image (Selection)", false, 103)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Convert SpriteRenderer \u2192 Image (Selection)", false, 32)]
     private static void ConvertFromMenuItem()
     {
         var selected = Selection.gameObjects;

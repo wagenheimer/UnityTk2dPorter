@@ -65,7 +65,7 @@ public class Tk2dPorterSettings : ScriptableObject
         }
     }
 
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Settings (Create/Select)", false, 500)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Settings (Create/Select)", false, 429)]
     private static void OpenOrCreate()
     {
         var guids = AssetDatabase.FindAssets("t:Tk2dPorterSettings");

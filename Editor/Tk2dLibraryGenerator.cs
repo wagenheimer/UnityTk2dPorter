@@ -16,7 +16,7 @@ using Wagenheimer.Tk2dPorter;
 /// </summary>
 public static class Tk2dLibraryGenerator
 {
-    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Libraries/Generate Sprite + Animation Libraries", false, 450)]
+    [MenuItem("Tools/Wagenheimer/Tk2d Porter/Libraries/Generate Sprite + Animation Libraries", false, 379)]
     private static void GenerateMenu()
     {
         Generate();
