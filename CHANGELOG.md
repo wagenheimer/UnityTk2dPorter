@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.14] - 2026-12-12
+
+### Changed
+- docs: point Buy Me a Coffee link to profile
+
 ## [0.8.13] - 2026-12-12
 
 ### Changed
