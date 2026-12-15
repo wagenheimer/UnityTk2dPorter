@@ -18,6 +18,28 @@ public static class Tk2dImageConverter
     // per conversion batch (several buttons in the same selection).
     private static bool _missingButtonControllerWarned = false;
 
+    // tk2dUIHoverDisabledItem is a game-local helper in some tk2d projects, not part of the
+    // 2D Toolkit asset, so never reference its type at compile time. Look it up by type name
+    // and read its public state fields through reflection.
+    private static Component FindHoverDisabledItem(GameObject go, bool includeChildren)
+    {
+        if (go == null) return null;
+        var components = includeChildren ? go.GetComponentsInChildren<Component>(true) : go.GetComponents<Component>();
+        foreach (var comp in components)
+        {
+            if (comp != null && comp.GetType().Name == "tk2dUIHoverDisabledItem")
+                return comp;
+        }
+        return null;
+    }
+
+    private static GameObject HoverState(Component hoverItem, string fieldName)
+    {
+        if (hoverItem == null) return null;
+        var field = hoverItem.GetType().GetField(fieldName);
+        return field != null ? field.GetValue(hoverItem) as GameObject : null;
+    }
+
     // Canvases created during the current batch, refreshed once at the end so
     // the CanvasScaler applies immediately (otherwise the new canvas keeps the
     // stale screen rect until the next editor update and the converted layout
@@ -352,11 +374,11 @@ public static class Tk2dImageConverter
     {
         if (go == null) return false;
 
-        var hoverItem = go.GetComponent<tk2dUIHoverDisabledItem>();
+        var hoverItem = FindHoverDisabledItem(go, false);
 
-        GameObject outGO = hoverItem != null ? hoverItem.outStateGO : null;
-        GameObject overGO = hoverItem != null ? hoverItem.overStateGO : null;
-        GameObject disabledGO = hoverItem != null ? hoverItem.disabledStateGO : null;
+        GameObject outGO = HoverState(hoverItem, "outStateGO");
+        GameObject overGO = HoverState(hoverItem, "overStateGO");
+        GameObject disabledGO = HoverState(hoverItem, "disabledStateGO");
 
         GameObject normalStateGO = outGO != null ? outGO : FindChildByName(go, "Off", "Normal", "Idle");
         if (normalStateGO == null)
@@ -483,9 +505,9 @@ public static class Tk2dImageConverter
         // (Over/Out), independent of the on/off state, via a nested
         // tk2dUIHoverDisabledItem — reuse it for the Toggle's SpriteSwap
         // "Highlighted" sprite.
-        var hoverItem = go.GetComponentInChildren<tk2dUIHoverDisabledItem>(true);
-        GameObject hoverOutGO = hoverItem != null ? hoverItem.outStateGO : null;
-        GameObject hoverOverGO = hoverItem != null ? hoverItem.overStateGO : null;
+        var hoverItem = FindHoverDisabledItem(go, true);
+        GameObject hoverOutGO = HoverState(hoverItem, "outStateGO");
+        GameObject hoverOverGO = HoverState(hoverItem, "overStateGO");
 
         Image backgroundSource = (hoverOutGO != null ? hoverOutGO.GetComponent<Image>() : null)
             ?? (offGO != null ? offGO.GetComponent<Image>() : null)
@@ -1055,8 +1077,8 @@ public static class Tk2dImageConverter
         Sprite toggleHighlightedSprite = null;
         if (isToggle)
         {
-            var hoverItem = go.GetComponentInChildren<tk2dUIHoverDisabledItem>(true);
-            var hoverOverGO = hoverItem != null ? hoverItem.overStateGO : null;
+            var hoverItem = FindHoverDisabledItem(go, true);
+            var hoverOverGO = HoverState(hoverItem, "overStateGO");
             toggleHighlightedSprite = hoverOverGO != null ? hoverOverGO.GetComponent<Image>()?.sprite : null;
         }
 
