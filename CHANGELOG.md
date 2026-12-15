@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.15] - 2026-12-15
+
+### Fixed
+- detect tk2dUIHoverDisabledItem by reflection to compile without the game-local class
+
 ## [0.8.14] - 2026-12-12
 
 ### Changed
